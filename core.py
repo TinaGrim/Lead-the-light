@@ -1,7 +1,4 @@
-# entity
-# class Boat
-# class Light
-# class Destination
+# Game mechanic
 
 
 # level
