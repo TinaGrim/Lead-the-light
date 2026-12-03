@@ -2,6 +2,7 @@ import pygame
 import hanlder
 # import renders
 import func_screens
+import import_assets
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
@@ -11,9 +12,12 @@ running = True
 
 #declear class here
 game_handle = hanlder.InputHandler()
+# assets
+assets = import_assets.Assets()
+assets.image("boat/boat_ne.png", scale=None, alpha=True)
 
 #screen render
-menu = func_screens.Menu(screen)
+menu = func_screens.Menu(screen, assets)
 # 2. Main game loop
 while running:
     for event in pygame.event.get():

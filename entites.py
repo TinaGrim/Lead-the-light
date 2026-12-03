@@ -1,14 +1,27 @@
 import pygame
+
+
 # entity
-# class Boat
+
+
+class Boat:
+    def __init__(self,screen, assets) -> None:
+        self.screen = screen
+        self.x = self.screen.get_width() /2
+        self.y = self.screen.get_height() /2
+        self.image = assets.image("boat/boat_ne.png", alpha=True)
+    def render(self):
+        self.screen.blit(self.image,(self.x, self.y))
+
+
 class lighthouse:
     def __init__(self,screen):
         self.screen = screen
+        self.x = self.screen.get_width() /2
+        self.y = self.screen.get_height() /2
+        self.box = pygame.Rect(self.x,self.y,20,20)
+
     def render(self):
-        x = self.screen.get_width() /2
-        y = self.screen.get_height() /2
-        box = pygame.Rect(x,y,20,20)
-        
-        pygame.draw.rect(self.screen,(255,0,0),box)
-        
+        pygame.draw.rect(self.screen,(255,0,0),self.box)
+
 # class Destination
