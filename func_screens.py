@@ -12,14 +12,14 @@ class Menu:
     def displays(self):
         self.play_button.display()
         self.credit_button.display()
-        self.quite_button.display()
+        self.quit_button.display()
 
     def event_hanlder(self,event):
         if self.input_hanlder.click_on_button(event,self.play_button):
             self.play()
         elif self.input_hanlder.click_on_button(event,self.credit_button):
             self.credit()
-        elif self.input_hanlder.click_on_button(event,self.quite_button):
+        elif self.input_hanlder.click_on_button(event,self.quit_button):
             self.quit()
     def play(self):
         print("it do shit now")
