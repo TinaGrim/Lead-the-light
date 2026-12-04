@@ -54,7 +54,6 @@ class PlayScreen:
         if self.game_state.current == GAME_STATE.PLAY:
             self.pause_button.display()
         elif self.game_state.current == GAME_STATE.PAUSED:
-            print("button")
             self.continue_button.display()
             self.main_menu_button.display()
         
