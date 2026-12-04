@@ -1,12 +1,14 @@
-from core import IMG_IDR, SOUND_IDR
+from core import IMG_DIR, SOUND_DIR
 import pygame
+import os
 class Assets:
     def __init__(self) -> None:
         self._images = {}
     def image(self, name, scale=None, alpha=True):
         key = (name, scale, alpha)
         if key not in self._images:
-            load_image = pygame.image.load(IMG_IDR+"/"+name)
+            full_path = os.path.join(IMG_DIR, *name.split("/"))
+            load_image = pygame.image.load(full_path)
             load_image = load_image.convert_alpha() if alpha else load_image.convert()
             if scale:
                 pygame.transform.smoothscale(load_image, scale)
