@@ -1,5 +1,6 @@
 import pygame
 import entites
+from core import GAME_STATE
 # World
 class world_render:
     def __init__(self,screen, assets):
@@ -7,9 +8,10 @@ class world_render:
         self.lighthouse = entites.lighthouse(screen)
         self.screen = screen
     
-    def entities_render(self):
-        self.lighthouse.render()
-        self.boat.render()
+    def display(self,state):
+        if state == GAME_STATE.PLAY:
+            self.lighthouse.render()
+            self.boat.render()
 
 # other
 # class HUD

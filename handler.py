@@ -15,4 +15,4 @@ class InputHandler:
         
 
 # EventHandler
-# class EventHanlder
+# class Eventhandler

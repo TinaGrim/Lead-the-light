@@ -1,46 +1,86 @@
 import pygame
 import sys
-from hanlder import InputHandler
+from handler import InputHandler
 import renders
+from core import GAME_STATE
 
 # screens
 class Menu:
-    def __init__(self,screen, assets):
+    def __init__(self,screen,game_state, assets):
         self.screen = screen
-        self.state = "menu"
-        self.input_hanlder = InputHandler()
-        self.world_render = renders.world_render(screen, assets)
+        self.game_state = game_state
+        self.input_handler = InputHandler()
         self.play_button = button(screen,sX=100)
         self.credit_button = button(screen,pY=25,sX=100)
         self.quit_button = button(screen,pY=50,sX=100)
+        
     def displays(self):
-        if self.state == "play":
-            self.play()
-        else:
-            self.play_button.display()
-            self.credit_button.display()
-            self.quit_button.display()
 
-    def event_hanlder(self,event):
-        if self.state != "menu": 
-            return
-        if self.input_hanlder.click_on_button(event,self.play_button):
+        self.play_button.display()
+        self.credit_button.display()
+        self.quit_button.display()
+
+
+    def event_handler(self,event):
+        if self.input_handler.click_on_button(event,self.play_button):
             self.play()
-        elif self.input_hanlder.click_on_button(event,self.credit_button):
+        elif self.input_handler.click_on_button(event,self.credit_button):
             self.credit()
-        elif self.input_hanlder.click_on_button(event,self.quit_button):
+        elif self.input_handler.click_on_button(event,self.quit_button):
             self.quit()
+            
     def play(self):
-        self.state = "play"
-        self.world_render.entities_render()
-        # print("it do shit now")
+        self.game_state.current = GAME_STATE.PLAY
+        print("it do shit now")
+
+    
     def credit(self):
         print("it's showin")
+    
     def quit(self):
             pygame.quit()
             sys.exit()
         # print("exit")
-# class PlayScreen
+class PlayScreen:
+    def __init__(self,screen, game_state):
+        self.screen = screen
+        self.game_state = game_state
+        self.input_handler = InputHandler()
+        self.pause_button = button(screen,sX=50,sY=50)
+        self.continue_button = button(screen,pX=screen.get_width()/2-50,pY=screen.get_height()/2,sX=100,sY=20)
+        self.main_menu_button = button(screen,pX=screen.get_width()/2-50,pY=screen.get_height()/2+25,sX=100,sY=20)
+    
+    def display(self):
+        if self.game_state.current == GAME_STATE.PLAY:
+            self.pause_button.display()
+        elif self.game_state.current == GAME_STATE.PAUSED:
+            print("button")
+            self.continue_button.display()
+            self.main_menu_button.display()
+        
+    
+    def event_handler(self,event):
+
+        if self.input_handler.click_on_button(event,self.pause_button):
+            self.pause()
+        elif self.input_handler.click_on_button(event,self.continue_button):
+            self.continue_game()
+        elif self.input_handler.click_on_button(event,self.main_menu_button):
+            self.main_menu()
+    
+    def pause(self):
+        self.game_state.current = GAME_STATE.PAUSED
+        print("pause all game movement and displays gui")
+        
+    def continue_game(self):
+        self.game_state.current = GAME_STATE.PLAY
+        print("continue the game all here")
+       
+    def main_menu(self):
+        self.game_state.current = GAME_STATE.MENU
+        print("main menu")
+        
+    
 # class ResultScreen
 
 #custom buttons

@@ -1,8 +1,10 @@
 import pygame
-import hanlder
+import handler
 # import renders
 import func_screens
 import import_assets
+from core import GAME_STATE, GameState
+import renders
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
@@ -11,24 +13,46 @@ clock = pygame.time.Clock()
 running = True
 
 #declear class here
-game_handle = hanlder.InputHandler()
+game_state = GameState(GAME_STATE.NONE)
+game_handle = handler.InputHandler()
+
 # assets
 assets = import_assets.Assets()
 assets.image("boat/boat_ne.png", scale=None, alpha=True)
 
 #screen render
-menu = func_screens.Menu(screen, assets)
+menu = func_screens.Menu(screen,game_state, assets)
+play_screen = func_screens.PlayScreen(screen, game_state)
+
+#world render
+world_render = renders.world_render(screen, assets)
+
 # 2. Main game loop
 while running:
     for event in pygame.event.get():
         running = game_handle.exit_game(event)
-        menu.event_hanlder(event)
-
+        if game_state.current == GAME_STATE.MENU:
+            menu.event_handler(event)
+        elif game_state.current == GAME_STATE.PLAY or GAME_STATE.PAUSED:
+            play_screen.event_handler(event)
+        
     screen.fill("White")
     
     #screen function write here
-    menu.displays()
-
+    # dont touch ts =D
+    if game_state.current == GAME_STATE.MENU:
+        menu.displays()
+    elif game_state.current == GAME_STATE.PLAY or game_state.current == GAME_STATE.PAUSED:
+        play_screen.display()
+        
+    elif game_state.current == GAME_STATE.GAME_OVER:
+        pass
+    elif game_state.current == GAME_STATE.NONE:
+        game_state.current = GAME_STATE.MENU
+    #noo noo upper
+    
+    world_render.display(game_state)
+    
     pygame.display.flip()
     clock.tick(60)
 
