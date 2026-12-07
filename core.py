@@ -2,8 +2,10 @@ import os
 from enum import Enum
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(BASE_DIR, "assets", "images")
-# IMG_IDR = BASE_DIR + "/assets/images"
 SOUND_DIR = BASE_DIR + "/assets/sounds"
+
+WIDTH=800
+HEIGHT=600
 class GAME_STATE(Enum):
     NONE = 0
     MENU = 1

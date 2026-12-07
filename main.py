@@ -3,11 +3,12 @@ import handler
 # import renders
 import func_screens
 import import_assets
-from core import GAME_STATE, GameState
+from core import GAME_STATE, GameState, WIDTH, HEIGHT
 import renders
+import level
 
 pygame.init()
-screen = pygame.display.set_mode((800, 600))
+screen = pygame.display.set_mode((WIDTH,HEIGHT ))
 pygame.display.set_caption("Lead The Light")
 clock = pygame.time.Clock()
 running = True
@@ -15,6 +16,9 @@ running = True
 #declear class here
 game_state = GameState(GAME_STATE.NONE)
 game_handle = handler.InputHandler()
+
+#level
+level = level.Level(seed="oun_nana", width=WIDTH, height=HEIGHT)
 
 # assets
 assets = import_assets.Assets()
@@ -25,7 +29,9 @@ menu = func_screens.Menu(screen,game_state, assets)
 play_screen = func_screens.PlayScreen(screen, game_state)
 
 #world render
-world_render = renders.world_render(screen, assets)
+world_render = renders.world_render(screen, assets,level)
+
+
 
 # 2. Main game loop
 while running:

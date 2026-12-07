@@ -46,7 +46,7 @@ class PlayScreen:
         self.screen = screen
         self.game_state = game_state
         self.input_handler = InputHandler()
-        self.pause_button = button(screen,sX=50,sY=50)
+        self.pause_button = button(screen,pX=screen.get_width()-100,sX=50,sY=50)
         self.continue_button = button(screen,pX=screen.get_width()/2-50,pY=screen.get_height()/2,sX=100,sY=20)
         self.main_menu_button = button(screen,pX=screen.get_width()/2-50,pY=screen.get_height()/2+25,sX=100,sY=20)
     
