@@ -3,7 +3,7 @@ import handler
 # import renders
 import func_screens
 import import_assets
-from core import GAME_STATE, GameState, WIDTH, HEIGHT
+from core import GAME_STATE, GameState, WIDTH, HEIGHT, FPS
 import renders
 import level
 
@@ -32,6 +32,7 @@ play_screen = func_screens.PlayScreen(screen, game_state)
 world_render = renders.world_render(screen, assets,level)
 
 
+dt = clock.tick(FPS) / 1000.0
 
 # 2. Main game loop
 while running:
@@ -39,7 +40,7 @@ while running:
         running = game_handle.exit_game(event)
         if game_state.current == GAME_STATE.MENU:
             menu.event_handler(event)
-        elif game_state.current == GAME_STATE.PLAY or GAME_STATE.PAUSED:
+        elif game_state.current == GAME_STATE.PLAY or game_state.current == GAME_STATE.PAUSED:
             play_screen.event_handler(event)
         
     screen.fill("White")
