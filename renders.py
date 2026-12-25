@@ -1,6 +1,6 @@
 import pygame
 
-import entites
+import entities
 from core import GAME_STATE
 
 
@@ -8,11 +8,11 @@ from core import GAME_STATE
 class world_render:
     def __init__(self, screen, assets, level):
 
-        self.boat = entites.Boat(screen, level.boat["x"], level.boat["y"], assets)
-        self.lighthouse = entites.lighthouse(
+        self.boat = entities.Boat(screen, level.boat["x"], level.boat["y"], assets)
+        self.lighthouse = entities.lighthouse(
             screen, level.lighthouse["x"], level.lighthouse["y"]
         )
-        self.destination = entites.destination(screen, level.destination["x"], level.destination["y"])
+        self.destination = entities.destination(screen, level.destination["x"], level.destination["y"])
         self.screen = screen
         self.level = level
 
