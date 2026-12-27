@@ -60,12 +60,14 @@ class PlayScreen:
     
     def event_handler(self,event):
 
-        if self.input_handler.click_on_button(event,self.pause_button):
-            self.pause()
-        elif self.input_handler.click_on_button(event,self.continue_button):
-            self.continue_game()
-        elif self.input_handler.click_on_button(event,self.main_menu_button):
-            self.main_menu()
+        if self.game_state.current == GAME_STATE.PLAY:
+            if self.input_handler.click_on_button(event, self.pause_button):
+                self.pause()
+        elif self.game_state.current == GAME_STATE.PAUSED:
+            if self.input_handler.click_on_button(event, self.continue_button):
+                self.continue_game()
+            elif self.input_handler.click_on_button(event, self.main_menu_button):
+                self.main_menu()
     
     def pause(self):
         self.game_state.current = GAME_STATE.PAUSED

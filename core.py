@@ -13,6 +13,10 @@ class GAME_STATE(Enum):
     PLAY = 2
     PAUSED = 3
     GAME_OVER = 4
+LIGHTHOUSE_TURN_SPEED=120
+LIGHTHOUSE_DEGREE = 18
+LIGHTHOUSE_COLOR = (255, 240, 160)
+LIGHTHOUSE_ALPHA = 70
 class GameState:
     def __init__(self, state):
         self.current = state
