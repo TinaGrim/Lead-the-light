@@ -1,5 +1,5 @@
 # entity
-
+import pygame
 
 class Boat:
     def __init__(self,screen,x,y, assets) -> None:
