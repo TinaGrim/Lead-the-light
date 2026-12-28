@@ -8,7 +8,7 @@ from core import GAME_STATE
 class world_render:
     def __init__(self, screen, assets, level):
 
-        self.boat = entities.Boat(screen, level.boat["x"], level.boat["y"], assets)
+        self.boat = entities.Boat(screen, level.boat["x"], level.boat["y"],assets, 80.0 )
         self.lighthouse = entities.lighthouse(
             screen,
             level.lighthouse["x"],
@@ -28,6 +28,7 @@ class world_render:
             return
         mouse_x, mouse_y = pygame.mouse.get_pos()
         self.lighthouse.aim_position(mouse_x, mouse_y, dt)
+        self.boat.update(dt, (mouse_x, mouse_y))
     
     def display(self, state):
         

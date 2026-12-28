@@ -1,4 +1,6 @@
 # entity
+from turtle import distance
+
 import pygame
 import math
 
@@ -10,14 +12,30 @@ from core import (
 )
 
 class Boat:
-    def __init__(self, screen, x, y, assets) -> None:
+    def __init__(self, screen, x, y,assets, speed=80.0) -> None:
         self.screen = screen
         self.x = x
         self.y = y
+        self.speed = speed
+        self.stop_distance = 4
         self.image = assets.image("boat/boat_ne.png", scale=None, alpha=True)
         self.rect = self.image.get_rect(center=(x, y))
 
-    
+    def update(self, dt, target):
+        target_x, target_y = target
+        dx = target_x - self.x
+        dy= target_y - self.y
+        
+        distance = math.hypot(dx, dy)
+        if distance <= self.stop_distance:
+            return
+
+        step = min(self.speed * dt, distance)
+        self.x += dx / distance * step 
+        self.y += dy / distance * step
+        self.rect.center = (round(self.x), round(self.y))
+        
+
     def render(self):
         self.screen.blit(self.image, self.rect)
 
