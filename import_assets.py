@@ -11,6 +11,6 @@ class Assets:
             load_image = pygame.image.load(full_path)
             load_image = load_image.convert_alpha() if alpha else load_image.convert()
             if scale:
-                pygame.transform.smoothscale(load_image, scale)
+                load_image = pygame.transform.smoothscale(load_image, scale)
             self._images[key] = load_image
         return self._images[key]
