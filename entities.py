@@ -54,6 +54,10 @@ class lighthouse:
             "lighthouse/variants/lighthouse_light_off.png", alpha=True
         )
         self.rect = self.lighthouse_light_on.get_rect(center=(x,y))
+        
+        self.beam_size = int(self.light_radius * 2)
+        self.beam_surface = pygame.Surface((self.beam_size, self.beam_size), pygame.SRCALPHA)
+        self.beam_surface = self.beam_surface.convert_alpha()
 
 
     def _beam_origin(self):
@@ -82,16 +86,19 @@ class lighthouse:
         self.screen.blit(self.lighthouse_light_on, self.rect)
 
     def _render_beam(self):
-
+        self.beam_surface.fill((0, 0, 0, 0))
+        half = self.beam_size / 2
         origin = self._beam_origin()
         start = math.radians(self.angle - LIGHTHOUSE_DEGREE)
         end = math.radians(self.angle + LIGHTHOUSE_DEGREE)
-        p1 = (origin[0] + math.cos(start) * self.light_radius, origin[1] + math.sin(start) * self.light_radius)
-        p2 = (origin[0] + math.cos(end) * self.light_radius, origin[1] + math.sin(end) * self.light_radius)
-        pygame.draw.polygon(self.screen,
+        p1 = (half + math.cos(start) * self.light_radius, half + math.sin(start) * self.light_radius)
+        p2 = (half + math.cos(end) * self.light_radius, half + math.sin(end) * self.light_radius)
+        pygame.draw.polygon(self.beam_surface,
             (*LIGHTHOUSE_COLOR, LIGHTHOUSE_ALPHA),
-            [origin, p1, p2],
+            [(half, half), p1, p2],
         )
+        self.screen.blit(self.beam_surface, (origin[0] - half, origin[1] - half))
+        
 
 
 

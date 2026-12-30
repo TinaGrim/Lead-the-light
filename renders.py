@@ -1,4 +1,5 @@
 import pygame
+from pygame.transform import scale
 
 import entities
 from core import GAME_STATE
@@ -19,6 +20,8 @@ class world_render:
         self.destination = entities.destination(
             screen, level.destination["x"], level.destination["y"]
         )
+        self.ocean = assets.image("ocean/ocean.png", scale = 0.7, alpha = None)
+        self.ocean_rect = self.ocean.get_rect(center=(screen.get_width() // 2, screen.get_height() // 2))
         self.screen = screen
         self.level = level
 
@@ -35,6 +38,7 @@ class world_render:
         if state.current != GAME_STATE.PLAY:
             return
 
+        self.screen.blit(self.ocean, self.ocean_rect)
         self.lighthouse.render()
         self.boat.render()
         self.destination.render()

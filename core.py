@@ -16,7 +16,7 @@ class GAME_STATE(Enum):
 LIGHTHOUSE_TURN_SPEED=120
 LIGHTHOUSE_DEGREE = 18
 LIGHTHOUSE_COLOR = (255, 240, 160)
-LIGHTHOUSE_ALPHA = 70
+LIGHTHOUSE_ALPHA = 40
 class GameState:
     def __init__(self, state):
         self.current = state

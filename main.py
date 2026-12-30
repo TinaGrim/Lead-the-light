@@ -49,7 +49,10 @@ while running:
             play_screen.event_handler(event)
 
     screen.fill("White")
-
+    
+    world_render.update(dt, game_state)
+    world_render.display(game_state)
+    
     # screen function write here
     # dont touch ts =D
     if game_state.current == GAME_STATE.MENU:
@@ -65,8 +68,7 @@ while running:
         game_state.current = GAME_STATE.MENU
     # noo noo upper
 
-    world_render.update(dt, game_state)
-    world_render.display(game_state)
+
     pygame.display.flip()
 
 pygame.quit()
