@@ -12,7 +12,7 @@ from core import (
 )
 
 class Boat:
-    def __init__(self, screen, x, y,assets, speed=80.0) -> None:
+    def __init__(self, screen, x, y,assets, speed=80.0, radius=18) -> None:
         self.screen = screen
         self.x = x
         self.y = y
@@ -20,21 +20,35 @@ class Boat:
         self.stop_distance = 4
         self.image = assets.image("boat/boat_ne.png", scale=None, alpha=True)
         self.rect = self.image.get_rect(center=(x, y))
+        self.radius = radius
+        self.in_beam = False
 
     def update(self, dt, target):
-        target_x, target_y = target
-        dx = target_x - self.x
-        dy= target_y - self.y
         
-        distance = math.hypot(dx, dy)
-        if distance <= self.stop_distance:
-            return
-
-        step = min(self.speed * dt, distance)
-        self.x += dx / distance * step 
-        self.y += dy / distance * step
+        if not self.in_beam:
+            self.go_toward(dt)
+        else:
+            target_x, target_y = target
+            dx = target_x - self.x
+            dy= target_y - self.y
+            
+            distance = math.hypot(dx, dy)
+            if distance <= self.stop_distance:
+                return
+                
+            step = min(self.speed * dt, distance)
+            self.x += dx / distance * step 
+            self.y += dy / distance * step
+            self.rect.center = (round(self.x), round(self.y))
+        
+    def change_boat_beam(self, is_inside: bool):
+        self.in_beam = is_inside
+        
+    def go_toward(self, dt): 
+        
+        self.x += self.speed * dt
         self.rect.center = (round(self.x), round(self.y))
-        
+       
 
     def render(self):
         self.screen.blit(self.image, self.rect)
@@ -62,6 +76,41 @@ class lighthouse:
 
     def _beam_origin(self):
         return (self.rect.centerx, self.rect.centery - 10)
+        
+    def is_circle_in_beam(self, x, y, radius=0):
+        origin = self._beam_origin()
+        dx = x - origin[0]
+        dy = y - origin[1]
+        distance = math.hypot(dx, dy)
+        
+        if distance <= radius:
+            return True
+        if distance > self.light_radius + radius:
+            return False
+                
+        target_angle = math.degrees(math.atan2(dy, dx))
+        angle_diff = abs((target_angle - self.angle + 180) % 360 - 180)
+        if angle_diff <= LIGHTHOUSE_DEGREE:
+            return True
+            
+        for edge_angle in (
+            self.angle - LIGHTHOUSE_DEGREE,
+            self.angle + LIGHTHOUSE_DEGREE,
+        ):
+            rad = math.radians(edge_angle)
+            ex, ey = math.cos(rad), math.sin(rad)
+            
+            projection = dx * ex + dy * ey
+            projection = max(0, min(self.light_radius, projection))
+            
+            closest_x = ex * projection
+            closest_y = ey * projection
+            
+            if math.hypot(dx - closest_x, dy - closest_y) <= radius:
+                return True
+                
+        return False
+        
         
     def aim_position(self, mouse_x, mouse_y, dt):
         origin = self._beam_origin()

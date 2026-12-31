@@ -19,7 +19,7 @@ game_state = GameState(GAME_STATE.NONE)
 game_handle = handler.InputHandler()
 
 # level
-level = level.Level(seed="oun_nana", width=WIDTH, height=HEIGHT)
+level = level.Level(seed="oun_nana", width=WIDTH, height=HEIGHT, lighthouse_radius=260)
 
 # assets
 assets = import_assets.Assets()
